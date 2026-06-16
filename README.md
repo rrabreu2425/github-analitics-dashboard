@@ -1,73 +1,73 @@
-# React + TypeScript + Vite
+# GitHub Analytics Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web application built with React, TypeScript, and Vite to visualize GitHub analytics for repositories and developers.
 
-Currently, two official plugins are available:
+The goal of this app is to help you explore GitHub activity through clear metrics and charts, including repository performance, language usage, stars distribution, and developer insights.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What This App Shows
 
-## React Compiler
+- Repository analytics: top repositories, stars-related metrics, and language distribution.
+- Developer analytics: contributor/developer-focused views and summary indicators.
+- Dashboard overview: high-level KPIs and trends across your GitHub data.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Main Sections
 
-## Expanding the ESLint configuration
+- Home (`/`): global dashboard overview.
+- Repositories (`/repositories`): repository and language analytics.
+- Developers (`/developers`): developer-focused analytics.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- React 19
+- TypeScript
+- Vite
+- TanStack Router
+- TanStack Query
+- Axios
+- Ant Design
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Getting Started
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. Install dependencies
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Configure environment variables
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Create a `.env` file in the project root using this template:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```env
+VITE_GITHUB_API_BASE_URL=https://api.github.com/
+VITE_GITHUB_TOKEN=your_github_personal_access_token_here
 ```
+
+Notes:
+
+- `VITE_GITHUB_TOKEN` is optional but recommended to avoid strict GitHub rate limits.
+- Never commit `.env` to version control.
+
+### 3. Run the app
+
+```bash
+npm run dev
+```
+
+## Available Scripts
+
+- `npm run dev`: start local development server.
+- `npm run build`: build for production.
+- `npm run preview`: preview the production build.
+- `npm run lint`: run lint checks.
+
+## API and Authentication
+
+The app uses the GitHub REST API through an Axios client.
+
+- Base URL is read from `VITE_GITHUB_API_BASE_URL`.
+- If `VITE_GITHUB_TOKEN` is provided, requests include `Authorization: Bearer <token>`.
+
+## Why This Project
+
+This project is useful for quickly understanding GitHub repository and developer performance in one place, making it easier to track activity, identify trends, and compare results across projects.
