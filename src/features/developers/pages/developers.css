@@ -1,0 +1,111 @@
+.developers-page {
+  min-height: 100vh;
+  padding: 24px;
+  background:
+    radial-gradient(circle at top left, rgba(23, 125, 220, 0.12), transparent 30%),
+    linear-gradient(180deg, #f8fbff 0%, #eef3f8 100%);
+}
+
+.developers-hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.developers-hero-copy {
+  max-width: 720px;
+  margin-top: 8px;
+  margin-bottom: 0;
+  color: rgba(0, 0, 0, 0.62);
+}
+
+.developers-hero-tag {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.developers-metrics-row {
+  margin-bottom: 20px;
+}
+
+.developers-loading-state {
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.developers-spotlight-card {
+  margin-bottom: 20px;
+  border: 1px solid rgba(5, 92, 184, 0.08);
+  box-shadow: 0 18px 50px rgba(16, 58, 117, 0.08);
+}
+
+.developers-spotlight-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.developers-spotlight-bio {
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.developers-spotlight-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.developers-grid {
+  margin-bottom: 20px;
+}
+
+.developers-card {
+  height: 100%;
+  border: 1px solid rgba(5, 92, 184, 0.08);
+  box-shadow: 0 10px 30px rgba(16, 58, 117, 0.06);
+}
+
+.developers-card-header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.developers-card-bio {
+  min-height: 66px;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.developers-card-footer {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.developers-table-card {
+  border: 1px solid rgba(5, 92, 184, 0.08);
+}
+
+.developers-table-subtitle {
+  color: rgba(0, 0, 0, 0.5);
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .developers-page {
+    padding: 16px;
+  }
+
+  .developers-hero {
+    flex-direction: column;
+  }
+}
